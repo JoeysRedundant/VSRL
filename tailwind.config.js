@@ -1,0 +1,105 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        bg: {
+          primary: '#FFFFFF',
+          secondary: '#FAFAFA',
+          tertiary: '#F5F5F5',
+          elevated: '#FCFCFC',
+        },
+        text: {
+          primary: '#0A0A0A',
+          secondary: '#525252',
+          muted: '#A3A3A3',
+          inverse: '#FFFFFF',
+        },
+        border: {
+          light: '#E5E5E5',
+          medium: '#D4D4D4',
+          divider: '#F0F0F0',
+        },
+        accent: {
+          DEFAULT: '#0A0A0A',
+          hover: '#262626',
+          light: '#F5F5F5',
+          subtle: 'rgba(10, 10, 10, 0.04)',
+        },
+      },
+      fontFamily: {
+        display: ['Inter', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+      },
+      fontSize: {
+        display: ['clamp(2.5rem, 6vw, 5rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        h1: ['clamp(2rem, 4vw, 3rem)', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
+        h2: ['clamp(1.5rem, 2.5vw, 2rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        h3: ['clamp(1.125rem, 1.75vw, 1.5rem)', { lineHeight: '1.3', letterSpacing: '-0.005em' }],
+        body: ['0.9375rem', { lineHeight: '1.6' }],
+        sm: ['0.8125rem', { lineHeight: '1.5' }],
+        xs: ['0.75rem', { lineHeight: '1.4' }],
+        micro: ['0.6875rem', { lineHeight: '1.3' }],
+      },
+      fontWeight: {
+        light: '300',
+        normal: '400',
+        medium: '500',
+        semibold: '600',
+        bold: '700',
+      },
+      spacing: {
+        xs: '0.25rem',
+        sm: '0.5rem',
+        md: '1rem',
+        lg: '1.5rem',
+        xl: '2rem',
+        '2xl': '3rem',
+        '3xl': '4rem',
+        '4xl': '6rem',
+        '5xl': '8rem',
+      },
+      letterSpacing: {
+        tightest: '-0.02em',
+        tight: '-0.01em',
+        tighter: '-0.005em',
+        normal: '0',
+        wide: '0.01em',
+        wider: '0.02em',
+        widest: '0.05em',
+      },
+      lineHeight: {
+        tighter: '1.05',
+        tight: '1.2',
+        snug: '1.35',
+        normal: '1.5',
+        relaxed: '1.65',
+        loose: '1.8',
+      },
+      transitionTimingFunction: {
+        power: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        surgical: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        elastic: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+        smooth: 'cubic-bezier(0.45, 0, 0.55, 1)',
+      },
+      transitionDuration: {
+        fast: '100ms',
+        micro: '150ms',
+        standard: '250ms',
+        smooth: '350ms',
+        emphasis: '500ms',
+        cinematic: '1000ms',
+      },
+      maxWidth: {
+        container: '1440px',
+      },
+    },
+  },
+  plugins: [],
+}

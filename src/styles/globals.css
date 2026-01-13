@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border-light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-body text-body;
+    @apply antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-text-primary text-text-inverse;
+  }
+
+  ::-moz-selection {
+    @apply bg-text-primary text-text-inverse;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-container mx-auto px-6 md:px-8 lg:px-12;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center;
+    @apply px-8 py-3.5;
+    @apply font-display font-medium text-xs;
+    @apply uppercase tracking-widest;
+    @apply border border-transparent;
+    @apply transition-all duration-standard ease-surgical;
+    @apply cursor-pointer;
+    @apply rounded-none;
+  }
+
+  .btn-primary {
+    @apply bg-text-primary text-text-inverse border-text-primary;
+  }
+
+  .btn-primary:hover {
+    @apply bg-accent-hover;
+  }
+
+  .btn-primary:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-text-primary border-border-medium;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-text-primary text-text-inverse border-text-primary;
+  }
+
+  .btn-secondary:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply bg-text-primary text-text-inverse border-text-primary;
+  }
+
+  .btn-accent:hover {
+    @apply bg-accent-hover;
+  }
+
+  .btn:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  .btn:focus-visible {
+    @apply ring-2 ring-text-primary ring-offset-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .link {
+    @apply transition-colors duration-standard;
+  }
+
+  .link:hover {
+    @apply text-text-primary;
+  }
+
+  .smooth-edges {
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -webkit-transform: translate3d(0, 0, 0);
+    -moz-transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus Visible */
+*:focus-visible {
+  @apply outline-2 outline-text-primary outline-offset-2;
+}
+
+*:focus:not(:focus-visible) {
+  @apply outline-none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  @apply outline-2 outline-text-primary outline-offset-4;
+}
+
+/* Prevent Next.js default portal element from affecting layout/clicks */
+nextjs-portal {
+  position: static;
+  display: contents;
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border-medium;
+  @apply rounded-sm;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-text-secondary;
+}
+
+/* Smooth scroll with easing */
+html {
+  scroll-padding-top: 80px;
+}
+
+@supports (scroll-behavior: smooth) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Skip Link */
+.skip-link {
+  @apply absolute -top-24 left-0;
+  @apply px-md py-md;
+  @apply bg-text-primary text-bg-primary;
+  @apply z-[9999];
+}
+
+.skip-link:focus {
+  @apply top-0;
+}

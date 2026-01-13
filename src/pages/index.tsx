@@ -54,11 +54,16 @@ export default function Home() {
 
       {/* Hero Section */}
       <Hero
-        title="FORGED<br>IN THE GYM"
+        title="STREETWEAR<br>FOR THOSE WHO TRAIN HARD"
         subtitle="VSRL SS26 · DROPS 01.20"
-        ctaText="Join Waitlist"
-        ctaHref="#waitlist"
+        ctaText="NEW DROP VII + RESTOCK"
+        ctaHref="/drops"
         backgroundImage="/images/hero/hero-bg.jpg"
+        secondaryLinks={[
+          { label: 'Shop Tees', href: '/collections/tees' },
+          { label: 'Shop Bottoms', href: '/collections/bottoms' },
+          { label: 'Shop Accessories', href: '/collections/accessories' },
+        ]}
       />
 
       {/* Manifesto Strip */}

@@ -7,6 +7,7 @@ interface HeroProps {
   ctaText: string;
   ctaHref: string;
   backgroundImage: string;
+  secondaryLinks?: { label: string; href: string }[];
 }
 
 export function Hero({
@@ -15,6 +16,7 @@ export function Hero({
   ctaText,
   ctaHref,
   backgroundImage,
+  secondaryLinks,
 }: HeroProps) {
   const ref = useRef(null);
   const { scrollY } = useScroll({
@@ -23,7 +25,6 @@ export function Hero({
   });
 
   const y = useTransform(scrollY, [0, 500], [0, 150]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   return (
     <section ref={ref} className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
@@ -42,7 +43,6 @@ export function Hero({
       {/* Content */}
       <motion.div
         className="relative z-10 text-center text-white px-lg max-w-5xl mx-auto"
-        style={{ opacity }}
       >
         <motion.h1
           className="font-display text-display font-semibold mb-6 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
@@ -78,13 +78,32 @@ export function Hero({
             {ctaText}
           </a>
         </motion.div>
+
+        {secondaryLinks?.length ? (
+          <motion.div
+            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {secondaryLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 border border-white/70 text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90 transition-all duration-standard hover:bg-white hover:text-text-primary active:scale-[0.98] backdrop-blur-[1px]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </motion.div>
+        ) : null}
       </motion.div>
 
       {/* Scroll Indicator */}
       <motion.div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/70"
         animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
       >
         <span className="text-micro font-medium tracking-widest uppercase">Scroll</span>
         <svg width="12" height="20" viewBox="0 0 12 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
